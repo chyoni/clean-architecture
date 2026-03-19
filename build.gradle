@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency)
+}
+
+allprojects {
+    group = "kr.co.hmc"
+    version = "1.0.0"
+    description = "Clean Architecture"
+
+    sourceCompatibility = 17
+    targetCompatibility = 17
+
+    compileJava.options.encoding = "UTF-8"
+
+    repositories {
+        mavenCentral()
+    }
+
+    dependencies {
+        // Persistence
+        implementation(libs.spring.boot.data.jpa)
+
+        // Testing
+        testImplementation(libs.spring.boot.starter.test)
+        testImplementation(libs.mockito.core)
+        runtimeOnly(libs.h2)
+        testImplementation(libs.junit.jupiter)
+        testImplementation(libs.lombok)
+        testAnnotationProcessor(libs.lombok)
+
+        // Spring Boot Web
+        implementation(libs.spring.boot.starter.web)
+
+        // Lombok
+        compileOnly(libs.lombok)
+        annotationProcessor(libs.lombok)
+    }
+}
